@@ -1,0 +1,38 @@
+#!/usr/bin/python
+# Sends the current local date to node.lua every few seconds.
+# Lua has no timezone database, so the date is computed here.
+import sys
+import time
+import json
+from datetime import datetime
+
+import pytz
+from hosted import config, node
+
+config.restart_on_update()
+
+def get_tz():
+    if config.timezone == 'device':
+        try:
+            return config.metadata_timezone
+        except Exception:
+            sys.stderr.write("no device timezone, falling back to Europe/Berlin\n")
+            return pytz.timezone('Europe/Berlin')
+    return pytz.timezone(config.timezone)
+
+tz = get_tz()
+
+while True:
+    if time.time() < 1500000000:
+        # system clock not yet set (no NTP sync)
+        node['/date'](json.dumps(dict(valid=False)))
+        time.sleep(1)
+        continue
+    now = datetime.now(pytz.utc).astimezone(tz)
+    node['/date'](json.dumps(dict(
+        valid = True,
+        year = now.year,
+        month = now.month,
+        day = now.day,
+    )))
+    time.sleep(5)

@@ -1,0 +1,22 @@
+{
+    "name": "Adventskalender",
+    "author": "saerdnaer",
+    "desc": "Spielt pro Adventstag (1.-24. Dezember) ein eigenes Video oder Bild, sonst ein Fallback",
+    "repository": "https://github.com/saerdnaer/package-adventskalender",
+    "version": "2026-11-30",
+    "platforms": [
+        "pi/v6",
+        "pi/v7",
+        "pi/v8"
+    ],
+    "offline": {
+        "support": "maybe",
+        "info": "Benötigt korrekte Systemzeit, um den richtigen Tag zu wählen"
+    },
+    "nesting": {
+        "parents": [
+            "top-level"
+        ],
+        "childs": []
+    }
+}
